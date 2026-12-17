@@ -2,32 +2,72 @@
 
 **A correlative microscopy workflow that finds features, says where to measure next, and reports how far each conclusion can be trusted.**
 
-Machine Learning for Microscopy Hackathon 3, challenge 1.22, *Find It, Measure It: AI-Guided Correlative Microscopy* (Quantum Design USA).
+Our answer to challenge 1.22, *Find It, Measure It: AI-Guided Correlative Microscopy* (Quantum Design USA), Machine Learning for Microscopy Hackathon 3.
 
-The program combines secondary-electron (SE) images, four-quadrant backscattered-electron (BSD) signals, X-ray maps (EDS) and atomic force microscopy (AFM). It runs on the three samples of the challenge: Cu-Zn brass, PS/LDPE polymer and Nb₃Sn superconducting wire.
+<p align="center">
+  <a href="https://youtu.be/E8VB7lp2RZ0"><img src="docs/images/video.jpg" width="720" alt="Watch the 3-minute video: the problem, the method and the results"></a>
+</p>
+
+| Watch | Length | Language |
+|---|---|---|
+| **[Project video](https://youtu.be/E8VB7lp2RZ0)**: the problem, the method and the results | 3 min | English |
+| [Full film](https://youtu.be/HcCc9pG9gRY): the algorithms, what we tested and what failed | 16 min | English |
+| [Full film, Portuguese version](https://youtu.be/gUsC6Ctv11I) | 14 min | Portuguese |
+
+| Read | For |
+|---|---|
+| **[2-page summary](docs/summary.pdf)** | the essentials |
+| [Technical report](docs/technical_report.pdf) | methods, validation, results, failures and references |
+| [Evidence of every conclusion](results/proof.md) | value, interval, channels, test and state, written by the program |
+
+## Main results
+
+**One program, three samples, 112 conclusions**, each with its own degree of certainty.
 
 ![Findings on the three samples](docs/images/findings.png)
 
 *Data of the three samples, with features found by the program. Counts and outlines of features are hypotheses.*
 
-**[Watch the 3-minute video](https://youtu.be/E8VB7lp2RZ0)** (English, with subtitles): the problem, the method and the results.
+**A reliable list of targets in 11 minutes of instrument time instead of 45** (*probable*).
 
-| Read | For |
-|---|---|
-| [2-page summary](docs/summary.pdf) | the essentials |
-| [Technical report](docs/technical_report.pdf) | methods, validation, results, failures and references |
-| [Results of the three samples](results/index.html) | the reports written by the program (download the folder and open `index.html`) |
+![Instrument time to a reliable list of targets: complete scan 45 min, stopping EDS early 20 min, also interlacing the AFM lines 11 min](docs/images/time.png)
 
-## What it found
+*Simulation on recorded data of one brass specimen: median of 100 random seeds, 60 s assumed per tip move.*
 
 - **Stored positions and scales can be wrong.** On the polymer, the 15 kV SE image lies 8.89 µm from its stored position. On the wire, the AFM field declared as 60 µm is 20 µm wide (both *established*).
-- **Wire: topography follows composition.** Nb-rich areas stand 143.5 nm above the Cu matrix (*established*, interval 105.8 to 146.5 nm).
-- **Brass: relief explains part of the fine SE and BSD contrast** (*established*). The origin of the larger patches is *undecidable* with these data.
-- **Polymer: stiffness separates the phases** (*probable*). One stiffness frame (2000 s) covers the 116 open blocks; separate windows would cost 14384 s.
-- **Less instrument time.** Stopping EDS early and interlacing the AFM lines reached a reliable target list in 681 s instead of 2687 s (*probable*: simulation on one brass specimen).
+- **On the wire, topography follows composition.** Nb-rich areas stand 143.5 nm above the Cu matrix (*established*, interval 105.8 to 146.5 nm).
 - **The program rejects its own claims.** That its measurement plan beats the complete scan was first published as probable, then lowered to *undecidable* when it did not survive a shift of the EDS map.
 
-Every conclusion goes to an evidence ledger with its value, interval, test, the channels behind it and one of four states:
+## Answers to the evaluation criteria
+
+| Criterion | Brass (Cu-Zn) | PS/LDPE polymer | Nb₃Sn wire |
+|---|---|---|---|
+| Feature detection and segmentation | 1 pit, 9 scratches, 2 Zn-rich regions (*hypothesis*) | 43 discs, 16 soft domains, 8 scratches (*hypothesis*) | 73 Nb-rich filaments, 17 scratches (*hypothesis*) |
+| EDS-supported material classification | two phases (*probable*) | EDS stays at noise level (*established*); stiffness separates the phases (*probable*) | Nb-rich areas and Cu matrix (*established*); Nb₃Sn and Nb not separable |
+| Height from BSD against AFM ¹ | ours 0.43, instrument 0.45 | ours 0.84 and 0.94, instrument 0.86 and 0.94 | no BSD supplied |
+| Multimodal reasoning | relief explains part of the fine SE and BSD contrast (*established*); origin of the larger patches *undecidable* | SE image and AFM field found 8.89 µm (*established*) and 4.45 µm (*probable*) from their stored positions | height follows composition (*established*) |
+| Where to measure next | 121 EDS blocks, 17 AFM windows and 1 AFM frame: 2997 s at most | 1 stiffness frame (2000 s) covers the 116 open blocks; separate windows would cost 14384 s | 2 EDS blocks; no cost, dwell time missing in the metadata |
+| Evidence | [brass](results/brass/proof.md) | [polymer](results/polymer/proof.md) | [wire](results/wire/proof.md) |
+
+¹ Correlation as a fraction of the best agreement that two AFM passes allow. Brass: mean of three size bands; polymer: medium and coarse bands. The program publishes the height of the instrument and uses ours as a check.
+
+## How it works
+
+```mermaid
+flowchart LR
+    I["SE, BSD, EDS, AFM"] --> R["Register<br/>by what the images show"]
+    R --> M["Materials"]
+    R --> H["Height"]
+    R --> F["Features"]
+    M --> E[("Evidence ledger")]
+    H --> E
+    F --> E
+    Q["Request in<br/>plain language"] --> P["Ranked, costed plan"]
+    E --> P
+    P --> N["Where to measure next"]
+```
+
+Each conclusion enters the ledger with its value, interval, test, the channels behind it and one of four states:
 
 | State | Meaning | Conclusions |
 |---|---|---|
@@ -36,31 +76,14 @@ Every conclusion goes to an evidence ledger with its value, interval, test, the 
 | undecidable | below 70% | 10 |
 | hypothesis | no test able to decide it | 43 |
 
-## Quick start
-
-Python 3.14. The program runs locally, without network access.
-
-```bash
-python -m pip install -r requirements.txt
-```
-
-Download the [challenge dataset](https://www.dropbox.com/scl/fo/6orwbrak4x9rzu7ra9oow/AO_6vu6x-vV7Pq35u73GOyw?rlkey=rp8pf744c1x9i0fmv44z8eymk&st=3j72kxb2&dl=0) and place it so that the folders `Datasets/Brass`, `Datasets/Polymer` and `Datasets/Superconducting_Wire` exist.
-
-| Command | Result |
-|---|---|
-| `python -m find_it_measure_it run brass` | full workflow and report of one sample (`brass`, `polymer` or `wire`) |
-| `python -m find_it_measure_it ask brass "find Cu-rich regions with notable surface relief and recommend where to measure roughness"` | the same, with a plan that answers the request |
-| `python -m find_it_measure_it replay brass` | comparison of acquisition strategies, replayed on the brass data |
-| `python -m find_it_measure_it deliver` | comparison of the three samples and the index page |
-| `python -m pytest --data=Datasets -m "not slow"` | fast tests; without `-m "not slow"`, the full suite |
-
-Each run writes `outputs/<sample>/report.html`, to read, and `report.json`, for other programs. The three samples take about five and a half minutes on an ordinary workstation; the full test suite takes about an hour. All random draws use fixed seeds.
-
-## How it works
+A request then becomes a plan. For *"find Cu-rich regions with notable surface relief and recommend where to measure roughness"*, on the brass:
 
 ![Candidate blocks and plan on the brass](docs/images/plan.png)
 
-*Brass, example request: 34 blocks already meet it, 146 are open and go to the plan, 200 do not meet it.*
+*34 blocks already meet the request, 146 are open and go to the plan, 200 do not meet it.*
+
+<details>
+<summary><b>Modules of the program</b></summary>
 
 | Step | Module | What it does |
 |---|---|---|
@@ -75,13 +98,32 @@ Each run writes `outputs/<sample>/report.html`, to read, and `report.json`, for 
 | Replay | `replay.py` | buys recorded data piece by piece to compare acquisition strategies |
 | Report | `report/` | writes the HTML pages, the JSON file and its schema |
 
-```text
-find_it_measure_it/   the program
-tests/                automated tests
-studies/              synthetic studies that fixed the rules, used by the tests
-results/              reports of the three samples, written by the program
-docs/                 summary, technical report and figures
+</details>
+
+## Run it
+
+Python 3.14. The program runs locally, without network access.
+
+1. Install the requirements: `python -m pip install -r requirements.txt`
+2. Download the [challenge dataset](https://www.dropbox.com/scl/fo/6orwbrak4x9rzu7ra9oow/AO_6vu6x-vV7Pq35u73GOyw?rlkey=rp8pf744c1x9i0fmv44z8eymk&st=3j72kxb2&dl=0) and place it so that the folders `Datasets/Brass`, `Datasets/Polymer` and `Datasets/Superconducting_Wire` exist.
+3. Run a sample, or ask a question:
+
+```bash
+python -m find_it_measure_it run brass
+python -m find_it_measure_it ask brass "find Cu-rich regions with notable surface relief and recommend where to measure roughness"
 ```
+
+| Command | Result |
+|---|---|
+| `python -m find_it_measure_it run brass` | full workflow and report of one sample (`brass`, `polymer` or `wire`) |
+| `python -m find_it_measure_it ask brass "..."` | the same, with a plan that answers the request |
+| `python -m find_it_measure_it replay brass` | comparison of acquisition strategies, replayed on the brass data |
+| `python -m find_it_measure_it deliver` | comparison of the three samples and the index page |
+| `python -m pytest --data=Datasets -m "not slow"` | fast tests; without `-m "not slow"`, the full suite of 281 tests |
+
+Each run writes `outputs/<sample>/report.html`, to read, and `report.json`, for other programs. The three samples take about five and a half minutes on an ordinary workstation; the full test suite takes about an hour. All random draws use fixed seeds.
+
+The reports we obtained are in [`results/`](results): download the folder and open `index.html`. The synthetic studies that fixed the rules of the program, with the ideas that failed, are in [`studies/`](studies).
 
 ## Limits
 
@@ -92,7 +134,7 @@ docs/                 summary, technical report and figures
 
 ## Team
 
-| | |
+| Name | Role |
 |---|---|
 | Rodrigo Ivan Goytia Mejia | Lead Multidisciplinary Developer |
 | Lorenzo Leopoldino Ansolin | Multidisciplinary Developer |
