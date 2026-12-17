@@ -102,10 +102,18 @@ A request then becomes a plan. For *"find Cu-rich regions with notable surface r
 
 ## Run it
 
-Python 3.14. The program runs locally, without network access.
+Python 3.12, 3.13 or 3.14. The program runs locally, without network access. On 17 December 2026 we ran the three samples from a clean copy of this repository with Python 3.14 and 3.13 (Windows) and 3.12 (Linux): every report was identical to the one published in [`results/`](results).
 
 1. Install the requirements: `python -m pip install -r requirements.txt`
-2. Download the [challenge dataset](https://www.dropbox.com/scl/fo/6orwbrak4x9rzu7ra9oow/AO_6vu6x-vV7Pq35u73GOyw?rlkey=rp8pf744c1x9i0fmv44z8eymk&st=3j72kxb2&dl=0) and place it so that the folders `Datasets/Brass`, `Datasets/Polymer` and `Datasets/Superconducting_Wire` exist.
+2. Download the [challenge dataset](https://www.dropbox.com/scl/fo/6orwbrak4x9rzu7ra9oow/AO_6vu6x-vV7Pq35u73GOyw?rlkey=rp8pf744c1x9i0fmv44z8eymk&st=3j72kxb2&dl=0). Unpack its three ZIP files and place their folders in `Datasets/`, next to this README, with these names:
+
+   | Folder inside the ZIP | Place it as |
+   |---|---|
+   | `FusionScope_Hackathon_Brass_Dataset_20261202` | `Datasets/Brass` |
+   | `FusionScope_Hackathon_Polymer_Dataset_20261202` | `Datasets/Polymer` |
+   | `Wire_Dataset` | `Datasets/Superconducting_Wire` |
+
+   As a check, `Datasets/Brass/data/Brass/SEM_BSD_AFM/` must exist.
 3. Run a sample, or ask a question:
 
 ```bash
