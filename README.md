@@ -52,7 +52,7 @@ Download the [challenge dataset](https://www.dropbox.com/scl/fo/6orwbrak4x9rzu7r
 | `python -m find_it_measure_it deliver` | comparison of the three samples and the index page |
 | `python -m pytest --data=Datasets -m "not slow"` | fast tests; without `-m "not slow"`, the full suite |
 
-Each run writes `outputs/<sample>/report.html`, to read, and `report.json`, for other programs. The three samples take about five and a half minutes on an ordinary workstation; the full test suite takes about an hour and a half. All random draws use fixed seeds.
+Each run writes `outputs/<sample>/report.html`, to read, and `report.json`, for other programs. The three samples take about five and a half minutes on an ordinary workstation; the full test suite takes about an hour. All random draws use fixed seeds.
 
 ## How it works
 
