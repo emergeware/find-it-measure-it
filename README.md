@@ -10,6 +10,8 @@ The program combines secondary-electron (SE) images, four-quadrant backscattered
 
 *Data of the three samples, with features found by the program. Counts and outlines of features are hypotheses.*
 
+**[Watch the 3-minute video](https://youtu.be/E8VB7lp2RZ0)** (English, with subtitles): the problem, the method and the results.
+
 | Read | For |
 |---|---|
 | [2-page summary](docs/summary.pdf) | the essentials |
