@@ -146,7 +146,7 @@ The reports we obtained are in [`results/`](results): download the folder and op
 |---|---|
 | Rodrigo Ivan Goytia Mejia | Lead Multidisciplinary Developer |
 | Lorenzo Leopoldino Ansolin | Multidisciplinary Developer |
-| Kenny Douglas Gretzkie | Multidisciplinary Developer |
+| Kenny Douglas Grzesczak | Multidisciplinary Developer |
 
 itt-Oceaneon / UNISINOS; Emergeware Technologies
 

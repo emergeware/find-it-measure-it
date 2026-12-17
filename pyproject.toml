@@ -7,7 +7,7 @@ requires-python = ">=3.12"
 authors = [
     { name = "Rodrigo Ivan Goytia Mejia" },
     { name = "Lorenzo Leopoldino Ansolin" },
-    { name = "Kenny Douglas Gretzkie" },
+    { name = "Kenny Douglas Grzesczak" },
 ]
 
 [tool.pytest.ini_options]
