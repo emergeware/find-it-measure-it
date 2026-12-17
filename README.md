@@ -2,7 +2,7 @@
 
 **A correlative microscopy workflow that finds features, says where to measure next, and reports how far each conclusion can be trusted.**
 
-Our answer to challenge 1.22, *Find It, Measure It: AI-Guided Correlative Microscopy* (Quantum Design USA), Machine Learning for Microscopy Hackathon 3.
+Our answer to [challenge 1.22, *Find It, Measure It: AI-Guided Correlative Microscopy*](https://github.com/KalininGroup/2026_ML_for_Microscopy/tree/main/1.%20Data%20Analysis%20%26%20Reconstruction/1.22_Find%20It%2C%20Measure%20It%3A%20AI-Guided%20Correlative%20Microscopy) (Quantum Design USA), Machine Learning for Microscopy Hackathon 3.
 
 <p align="center">
   <a href="https://youtu.be/E8VB7lp2RZ0"><img src="docs/images/video.jpg" width="720" alt="Watch the 3-minute video: the problem, the method and the results"></a>
